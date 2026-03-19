@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SalesGPT Workflow</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail">
+        <div class="rail-top">
+          <button class="rail-icon" type="button">◧</button>
+          <button class="rail-icon" type="button">⌂</button>
+        </div>
+        <div class="rail-divider"></div>
+        <div class="rail-stack">
+          <span class="rail-avatar active">E</span>
+          <span class="rail-avatar">A</span>
+          <span class="rail-avatar">J</span>
+          <span class="rail-avatar">M</span>
+          <span class="rail-avatar">L</span>
+          <span class="rail-avatar">O</span>
+        </div>
+        <div class="rail-divider lower"></div>
+        <div class="rail-stack tools">
+          <button class="rail-icon" type="button">⌘</button>
+          <button class="rail-icon" type="button">{·}</button>
+          <button class="rail-icon" type="button">◉</button>
+        </div>
+        <div class="rail-user">S</div>
+      </aside>
+
+      <main class="workspace">
+        <section id="emmaScreen" class="screen active">
+          <header class="topbar">
+            <button class="saved-button top-saved" type="button">▢&nbsp;&nbsp;Saved conversations &nbsp;⌄</button>
+            <button class="new-chat-button" type="button">＋&nbsp;&nbsp;New chat</button>
+          </header>
+
+          <section class="chat-shell">
+            <div id="emmaThread" class="chat-thread">
+              <div class="empty-state"></div>
+            </div>
+
+            <section class="composer composer-fixed">
+              <textarea id="prompt" placeholder="Ask me anything about your sales materials..."></textarea>
+              <div class="composer-footer">
+                <button id="runSimulation" class="send-button" type="button" aria-label="Send">↑</button>
+              </div>
+            </section>
+          </section>
+        </section>
+
+        <section id="alexScreen" class="screen">
+          <header class="topbar">
+            <div class="breadcrumb">
+              <span class="crumb-icon">←</span>
+              <span>Home</span>
+              <span class="crumb-sep">/</span>
+              <span>Sales Account Research &amp; Development Agent</span>
+              <span class="crumb-sep">/</span>
+              <span>Sales Account Research &amp; AI Development</span>
+            </div>
+            <button class="topbar-icon" type="button">◠</button>
+          </header>
+
+          <section id="alexLayout" class="alex-layout split-layout">
+            <section class="research-pane">
+              <div class="filters-bar">
+                <div class="filter-title">Companies (24)</div>
+                <button class="filter-chip ghost" type="button">▣ Industries <span>1</span> ⌄</button>
+                <button class="filter-chip ghost" type="button">◌ Size <span>4</span> ⌄</button>
+                <button class="filter-chip ghost" type="button">◎ Location <span>1</span> ⌄</button>
+                <button class="filter-chip ghost" type="button">⚙ Limit results <strong>1000</strong> ⌄</button>
+              </div>
+
+              <div class="active-filters">
+                <button class="tag-chip" type="button">Software Development ×</button>
+                <button class="tag-chip" type="button">United States ×</button>
+                <button class="clear-chip" type="button">Clear All</button>
+              </div>
+
+              <div class="table-shell">
+                <table>
+                  <thead>
+                    <tr>
+                      <th class="checkbox-col"><input id="selectAllCompanies" type="checkbox" aria-label="Select all companies" /></th>
+                      <th>Name</th>
+                      <th>Primary Industry</th>
+                      <th>Description</th>
+                      <th>Size</th>
+                      <th>Type</th>
+                      <th>Location</th>
+                      <th>Country</th>
+                      <th>Original Domain</th>
+                      <th>Revenue</th>
+                      <th>Employees</th>
+                      <th>Events</th>
+                      <th>Buyer Intent</th>
+                      <th>LinkedIn</th>
+                    </tr>
+                  </thead>
+                  <tbody id="companyTable"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <aside class="chat-pane" id="chatPane">
+              <div class="chat-pane-top">
+                <button id="expandChat" class="chat-pane-icon" type="button">⇱</button>
+                <button id="closeChat" class="chat-pane-icon" type="button">×</button>
+              </div>
+              <div class="chat-header">
+                <h1><span>Emma</span> - Your Sales Copilot</h1>
+                <p>Chat with your knowledge base for immediate, accurate answers with source citations.</p>
+              </div>
+              <div id="alexThread" class="chat-thread"></div>
+              <section class="chat-composer">
+                <textarea id="alexPrompt" placeholder="Ask me anything about your sales materials..."></textarea>
+                <div class="composer-footer">
+                  <button id="alexSendButton" class="send-button" type="button" aria-label="Send">↑</button>
+                </div>
+              </section>
+            </aside>
+          </section>
+        </section>
+
+        <section id="jimScreen" class="screen">
+          <header class="topbar">
+            <div class="breadcrumb">
+              <span class="crumb-icon">←</span>
+              <span>Home</span>
+              <span class="crumb-sep">/</span>
+              <span>People Research &amp; Discovery Agent</span>
+              <span class="crumb-sep">/</span>
+              <span>People Research &amp; Discovery</span>
+            </div>
+            <button class="topbar-icon" type="button">◠</button>
+          </header>
+
+          <section id="jimLayout" class="alex-layout split-layout">
+            <section class="research-pane">
+              <div class="filters-bar">
+                <div class="filter-title">People (72)</div>
+                <button class="filter-chip ghost" type="button">◎ Countries <span>1</span> ⌄</button>
+                <button class="filter-chip ghost" type="button">◎ Locations <span>6</span> ⌄</button>
+                <button class="filter-chip ghost" type="button">▣ Companies <span>6</span> ⌄</button>
+                <button class="filter-chip ghost" type="button">◌ Company Size <span>4</span> ⌄</button>
+                <button class="filter-chip ghost" type="button">▣ Job Titles <span>3</span> ⌄</button>
+                <button class="filter-chip ghost" type="button">⚙ Limit results <strong>1000</strong> ⌄</button>
+              </div>
+
+              <div class="table-shell">
+                <table>
+                  <thead>
+                    <tr>
+                      <th class="checkbox-col"><input id="selectAllPeople" type="checkbox" aria-label="Select all people" /></th>
+                      <th>Name</th>
+                      <th>Company Name</th>
+                      <th>Job Title</th>
+                      <th>Location</th>
+                      <th>Size</th>
+                      <th>Work Email (Enriched)</th>
+                      <th>LinkedIn URL (Enriched)</th>
+                      <th>Social Profiles (Enriched)</th>
+                      <th>Person Highlights (Enriched)</th>
+                      <th>Skills (Enriched)</th>
+                      <th>Technologies (Enriched)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="peopleTable"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <aside class="chat-pane" id="jimChatPane">
+              <div class="chat-pane-top">
+                <button id="jimExpandChat" class="chat-pane-icon" type="button">⇱</button>
+                <button id="jimCloseChat" class="chat-pane-icon" type="button">×</button>
+              </div>
+              <div class="chat-header">
+                <h1><span>Emma</span> - Your Sales Copilot</h1>
+                <p>Chat with your knowledge base for immediate, accurate answers with source citations.</p>
+              </div>
+              <div id="jimThread" class="chat-thread"></div>
+              <section class="chat-composer">
+                <textarea id="jimPrompt" placeholder="Ask me anything about your sales materials..."></textarea>
+                <div class="composer-footer">
+                  <button id="jimSendButton" class="send-button" type="button" aria-label="Send">↑</button>
+                </div>
+              </section>
+            </aside>
+          </section>
+        </section>
+
+        <section id="mayaScreen" class="screen">
+          <header class="topbar">
+            <div class="breadcrumb">
+              <span class="crumb-icon">←</span>
+              <span>Home</span>
+              <span class="crumb-sep">/</span>
+              <span>Maya</span>
+              <span class="crumb-sep">/</span>
+              <span>Email Sequence</span>
+              <span class="crumb-sep">/</span>
+              <span>Draft</span>
+            </div>
+            <button class="topbar-icon" type="button">◠</button>
+          </header>
+
+          <section class="maya-layout">
+            <section class="maya-editor">
+              <div class="maya-title-row">
+                <h2>Email Sequence</h2>
+                <span class="draft-label">DRAFT</span>
+              </div>
+
+              <div class="maya-toolbar">
+                <span>↶</span>
+                <span>↷</span>
+                <span>Normal text ▾</span>
+                <span>B</span>
+                <span><em>I</em></span>
+                <span><u>U</u></span>
+                <span>≣</span>
+                <span>≡</span>
+                <span>🔗</span>
+                <span>🖼</span>
+                <span>■</span>
+                <span>Translate with Maya ▾</span>
+              </div>
+
+              <div class="maya-meta">
+                <span>439 words</span>
+                <span>Tone: personal</span>
+                <span>Creativity: medium</span>
+                <span>Format: text</span>
+              </div>
+
+              <article class="draft-document">
+                <div id="mayaContent"></div>
+              </article>
+            </section>
+
+            <aside class="maya-sidepanel">
+              <h3>Actions</h3>
+              <div class="maya-action-grid">
+                <button class="maya-action active" type="button">Refine</button>
+                <button class="maya-action" type="button">Content Library</button>
+                <button class="maya-action" type="button">Save &amp; Export</button>
+                <button class="maya-action" type="button">Agents</button>
+              </div>
+
+              <div class="maya-empty">
+                <strong>No changes yet</strong>
+                <p>Ask Maya to modify your content, change formatting, rewrite sections, add icons, and more.</p>
+              </div>
+
+              <div class="maya-refine-box">
+                <p class="refine-kicker">Refine your document</p>
+                <p>Ask Maya to modify your document...</p>
+              </div>
+            </aside>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <button id="openChatButton" class="floating-open-chat hidden" type="button">✳&nbsp;&nbsp;Chat with Emma</button>
+    <button id="closedActionsButton" class="floating-actions hidden" type="button">Actions &nbsp;⇤</button>
+    <div class="corner-nav" aria-label="Screen navigation">
+      <button id="goBackButton" class="corner-nav-button" type="button" aria-label="Go back">←</button>
+      <button id="goForwardButton" class="corner-nav-button" type="button" aria-label="Go forward">→</button>
+    </div>
+
+    <div id="generationOverlay" class="generation-overlay hidden">
+      <div class="generation-card">
+        <div class="generation-left">
+          <div class="generation-spinner"></div>
+          <div>
+            <h4>Generating content</h4>
+            <p>Processing with AI...</p>
+            <div class="generation-dots">● ● ●</div>
+            <div class="generation-bar"><span></span></div>
+          </div>
+        </div>
+        <div class="generation-right">
+          <strong>Did you know?</strong>
+          <p>All three agents learn from your preferences over time. The more you use them, the better they understand your needs.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
